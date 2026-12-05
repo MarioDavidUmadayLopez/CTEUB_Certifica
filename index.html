@@ -345,48 +345,51 @@ main{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
   }
 
   // ---------- Función común: busca un valor en el CSV y devuelve el link (o null) ----------
-  async function consultarCSV(url, valor, colCI = 0, colLink = 1){
-    const r = await fetch(url);
-    if(!r.ok){ throw new Error("HTTP " + r.status + " al leer " + url); }
-    const data = await r.text();
-    if(data.trim().startsWith("<")){ throw new Error("La hoja no está publicada como CSV: " + url); }
-    const filas = data.split(/\r?\n/);
-    for(let i = 1; i < filas.length; i++){
-      const c = filas[i].split(",").map(x => x.replace(/^"|"$/g, "").trim());
-      // compara SOLO la columna indicada para esta hoja
-      if(c[colCI] === valor){
-        return c[colLink] || "";
-      }
-    }
-    return null;
-  }
+ const cacheCSV = new Map();
 
-  // ---------- Función común: recorre una lista de certificados y actualiza las tarjetas ----------
-  async function buscarEnLista(lista, valor){
-    for(const cert of lista){
-      const estado = document.getElementById(cert.estado);
-      const btn = document.getElementById(cert.link);
-      if(!estado || !btn){
-        console.error("Falta en el HTML el id:", !estado ? cert.estado : cert.link);
-        continue;
-      }
-      estado.innerHTML = "<span class='buscando'>Buscando certificado...</span>";
-      btn.style.display = "none";
-      try{
-        const link = await consultarCSV(cert.url, valor, cert.colCI, cert.colLink);
-        if(link !== null){
-          estado.innerHTML = "<span class='ok'>✔ Si asististe</span>";
-          btn.href = link;
-          btn.style.display = "inline-block";
-        }else{
-          estado.innerHTML = "<span class='error'>No se encontró certificado</span>";
-        }
-      }catch(e){
-        console.error("Error en búsqueda:", e);
-        estado.innerHTML = "<span class='error'>Error consultando base de datos</span>";
-      }
-    }
+function leerCSV(url){
+  if(!cacheCSV.has(url)){
+    const promesa = fetch(url).then(async r => {
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      const data = await r.text();
+      if(data.trim().startsWith("<")) throw new Error("No está publicada como CSV");
+      return data.split(/\r?\n/).map(f =>
+        f.split(",").map(x => x.replace(/^"|"$/g, "").trim()));
+    });
+    promesa.catch(() => cacheCSV.delete(url)); // si falla, se puede reintentar
+    cacheCSV.set(url, promesa);
   }
+  return cacheCSV.get(url);
+}
+
+async function consultarCSV(url, valor, colCI = 0, colLink = 1){
+  const filas = await leerCSV(url);
+  const fila = filas.slice(1).find(c => c[colCI] === valor);
+  return fila ? (fila[colLink] || "") : null;
+}
+
+async function buscarEnLista(lista, valor){
+  await Promise.all(lista.map(async cert => {
+    const estado = document.getElementById(cert.estado);
+    const btn = document.getElementById(cert.link);
+    if(!estado || !btn) return;
+    estado.innerHTML = "<span class='buscando'>Buscando certificado...</span>";
+    btn.style.display = "none";
+    try{
+      const link = await consultarCSV(cert.url, valor, cert.colCI, cert.colLink);
+      if(link !== null){
+        estado.innerHTML = "<span class='ok'>✔ Si asististe</span>";
+        btn.href = link;
+        btn.style.display = "inline-block";
+      }else{
+        estado.innerHTML = "<span class='error'>No se encontró certificado</span>";
+      }
+    }catch(e){
+      console.error(e);
+      estado.innerHTML = "<span class='error'>Error consultando base de datos</span>";
+    }
+  }));
+}
 
   // ---------- Talleres 2025 ----------
   const certificados = [
