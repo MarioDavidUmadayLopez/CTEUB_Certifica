@@ -1,0 +1,79 @@
+/* ===== TEMA NAVIDEÑO PASTEL · C.T.E.U.B. =====
+   Para quitarlo después de las fiestas, borra la línea <link> en tu HTML. */
+
+:root{
+  --tinta:#2F3A4A; --papel:#FBF7F4; --papel-borde:#EADFDA;
+  --vino:#A8485A; --vino-oscuro:#8C3849; --oro:#C9A45C;
+  --verde-ok:#3F7A62; --rojo-error:#B04A52;
+}
+
+body{background:linear-gradient(180deg,#FBF7F4 0%,#EEF6F1 55%,#EEF4FA 100%)}
+
+/* Nieve suave (no bloquea los clics) */
+body::before{
+  content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.7;
+  background-image:
+    radial-gradient(circle at 20px 30px,#BCD6EA 3px,transparent 4px),
+    radial-gradient(circle at 150px 120px,#CFE2F0 2px,transparent 3px),
+    radial-gradient(circle at 90px 80px,#D8E8F4 2.5px,transparent 3.5px);
+  background-size:200px 200px,300px 300px,150px 150px;
+  animation:nevar 18s linear infinite;
+}
+@keyframes nevar{
+  from{background-position:0 0,0 0,0 0}
+  to{background-position:0 600px,0 600px,0 600px}
+}
+
+/* Portada y saludo */
+.hero::after{background:linear-gradient(180deg,rgba(168,72,90,.08) 0%,rgba(40,62,66,.78) 100%)}
+.hero-texto{padding-bottom:64px}
+.hero-texto p{color:#FBE9C6}
+.hero-texto::after{
+  content:"🎄 ¡Felices Fiestas! ✨";
+  display:inline-block;margin-top:12px;padding:6px 16px;border-radius:99px;
+  background:#FDF1F2;color:#8C3849;font-weight:600;font-size:14px;
+}
+
+/* Panel con guirnalda de luces */
+.panel-buscador{position:relative;overflow:hidden;padding-top:48px}
+.panel-buscador::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:20px;
+  background:
+    radial-gradient(circle at 12px 11px,#EBA5AE 6px,transparent 7px) 0 0/96px 20px,
+    radial-gradient(circle at 36px 13px,#A9D3BC 6px,transparent 7px) 0 0/96px 20px,
+    radial-gradient(circle at 60px 11px,#F2D58F 6px,transparent 7px) 0 0/96px 20px,
+    radial-gradient(circle at 84px 13px,#AFCBE8 6px,transparent 7px) 0 0/96px 20px,
+    linear-gradient(#8FB5A0,#8FB5A0) 0 3px/100% 2px no-repeat;
+}
+
+/* Tarjetas */
+.card:hover{border-color:#E9B9C0;box-shadow:0 14px 28px rgba(168,72,90,.14)}
+.card-cuerpo{border-top:4px solid #F3CDD2}
+.card:nth-child(3n+2) .card-cuerpo{border-top-color:#C4E2D2}
+.card:nth-child(3n) .card-cuerpo{border-top-color:#F5E2B0}
+.descargar:hover,.resultado-intl .ok-box a:hover{background:#32634F}
+
+/* Sección internacional en tonos claros */
+.internacional{background:linear-gradient(135deg,#E6F3EC 0%,#EAF1FA 55%,#FBEDEF 100%);color:var(--tinta);border:1px solid var(--papel-borde)}
+.internacional::before,.internacional::after{border-color:rgba(168,72,90,.2)}
+.internacional p.eyebrow{color:#8C3849}
+.internacional h2{color:#2F5546}
+.internacional .desc{color:#4D5868}
+.btn-outline-noche{border-color:var(--vino);color:var(--vino);background:#fff}
+.btn-outline-noche:hover{background:var(--vino);color:#fff}
+.buscar-internacional input{background:#fff;color:var(--tinta);border-color:#CFC8C4}
+.buscar-internacional input::placeholder{color:#7A808A}
+.buscar-internacional input:focus{border-color:var(--vino);box-shadow:0 0 0 3px rgba(168,72,90,.15)}
+.buscar-internacional button{background:var(--vino);color:#fff}
+.buscar-internacional button:hover{background:var(--vino-oscuro)}
+.resultado-intl .buscando{color:#4D5868 !important}
+.resultado-intl .ok-box{background:#E3F2EA;border-color:#A9D3BC}
+.resultado-intl .error-box{background:#FCE8EA;border-color:#EBA5AE;color:#8C3849}
+
+/* Pie de página */
+.footer{background:#DDEEE5;color:#2F4A3F}
+.footer-right a{background:#fff}
+.footer-right a:hover{background:#FDF1F2}
+.bi-facebook{color:#2F6FD6}.bi-tiktok{color:#222}.bi-youtube{color:#C93B3B}
+.bi-telegram{color:#1F86B8}.bi-whatsapp{color:#238A4B}.bi-instagram{color:#B84A6C}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
