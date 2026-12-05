@@ -1,0 +1,109 @@
+/* ===== TEMA NAVIDEÑO PASTEL · C.T.E.U.B. =====
+   Para quitarlo después de las fiestas, borra la línea <link> en tu HTML. */
+
+:root{
+  --tinta:#2F3A4A; --papel:#FBF7F4; --papel-borde:#EADFDA;
+  --vino:#A8485A; --vino-oscuro:#8C3849; --oro:#C9A45C;
+  --verde-ok:#3F7A62; --rojo-error:#B04A52;
+}
+
+body{background:linear-gradient(180deg,#FBF7F4 0%,#EEF6F1 55%,#EEF4FA 100%)}
+
+/* Nieve suave (no bloquea los clics) */
+body::before{
+  content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.7;
+  background-image:
+    radial-gradient(circle at 20px 30px,#BCD6EA 3px,transparent 4px),
+    radial-gradient(circle at 150px 120px,#CFE2F0 2px,transparent 3px),
+    radial-gradient(circle at 90px 80px,#D8E8F4 2.5px,transparent 3.5px);
+  background-size:200px 200px,300px 300px,150px 150px;
+  animation:nevar 18s linear infinite;
+}
+@keyframes nevar{
+  from{background-position:0 0,0 0,0 0}
+  to{background-position:0 600px,0 600px,0 600px}
+}
+
+/* Portada y saludo */
+.hero::after{background:linear-gradient(180deg,rgba(168,72,90,.08) 0%,rgba(40,62,66,.78) 100%)}
+.hero-texto p{color:#FBE9C6}
+.hero-texto::after{
+  content:"🎄 ¡Felices Fiestas! ✨";
+  display:inline-block;margin-top:12px;padding:6px 16px;border-radius:99px;
+  background:#FDF1F2;color:#8C3849;font-weight:600;font-size:14px;
+}
+
+/* Panel con guirnalda de luces */
+.panel-buscador{position:relative;overflow:hidden;padding-top:48px}
+.panel-buscador::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:20px;
+  background:
+    radial-gradient(circle at 12px 11px,#EBA5AE 6px,transparent 7px) 0 0/96px 20px,
+    radial-gradient(circle at 36px 13px,#A9D3BC 6px,transparent 7px) 0 0/96px 20px,
+    radial-gradient(circle at 60px 11px,#F2D58F 6px,transparent 7px) 0 0/96px 20px,
+    radial-gradient(circle at 84px 13px,#AFCBE8 6px,transparent 7px) 0 0/96px 20px,
+    linear-gradient(#8FB5A0,#8FB5A0) 0 3px/100% 2px no-repeat;
+}
+
+/* Tarjetas */
+.card:hover{border-color:#E9B9C0;box-shadow:0 14px 28px rgba(168,72,90,.14)}
+.card-cuerpo{border-top:4px solid #F3CDD2}
+.card:nth-child(3n+2) .card-cuerpo{border-top-color:#C4E2D2}
+.card:nth-child(3n) .card-cuerpo{border-top-color:#F5E2B0}
+.descargar:hover,.resultado-intl .ok-box a:hover{background:#32634F}
+
+/* Sección internacional en tonos claros */
+.internacional{background:linear-gradient(135deg,#E6F3EC 0%,#EAF1FA 55%,#FBEDEF 100%);color:var(--tinta);border:1px solid var(--papel-borde)}
+.internacional::before,.internacional::after{border-color:rgba(168,72,90,.2)}
+.internacional p.eyebrow{color:#8C3849}
+.internacional h2{color:#2F5546}
+.internacional .desc{color:#4D5868}
+.btn-outline-noche{border-color:var(--vino);color:var(--vino);background:#fff}
+.btn-outline-noche:hover{background:var(--vino);color:#fff}
+.buscar-internacional input{background:#fff;color:var(--tinta);border-color:#CFC8C4}
+.buscar-internacional input::placeholder{color:#7A808A}
+.buscar-internacional input:focus{border-color:var(--vino);box-shadow:0 0 0 3px rgba(168,72,90,.15)}
+.buscar-internacional button{background:var(--vino);color:#fff}
+.buscar-internacional button:hover{background:var(--vino-oscuro)}
+.resultado-intl .buscando{color:#4D5868 !important}
+.resultado-intl .ok-box{background:#E3F2EA;border-color:#A9D3BC}
+.resultado-intl .error-box{background:#FCE8EA;border-color:#EBA5AE;color:#8C3849}
+
+/* Pie de página */
+.footer{background:#DDEEE5;color:#2F4A3F}
+.footer-right a{background:#fff}
+.footer-right a:hover{background:#FDF1F2}
+.bi-facebook{color:#2F6FD6}.bi-tiktok{color:#222}.bi-youtube{color:#C93B3B}
+.bi-telegram{color:#1F86B8}.bi-whatsapp{color:#238A4B}.bi-instagram{color:#B84A6C}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+
+/* ===== Adornos: reno y regalos ===== */
+.internacional-contenido{z-index:1}
+.internacional{padding-bottom:150px}
+.internacional-contenido::after{content:"";position:absolute;right:-300px;bottom:-110px;width:170px;height:170px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20120%27%3E%3Cg%20stroke%3D%27%239C7258%27%20stroke-width%3D%276%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M42%2042L28%2014M33%2024L17%2022M36%2031L40%2014M78%2042L92%2014M87%2024L103%2022M84%2031L80%2014%27/%3E%3C/g%3E%0A%3Cellipse%20cx%3D%2729%27%20cy%3D%2753%27%20rx%3D%2715%27%20ry%3D%278%27%20fill%3D%27%23C99A7C%27%20transform%3D%27rotate%2825%2029%2053%29%27/%3E%3Cellipse%20cx%3D%2791%27%20cy%3D%2753%27%20rx%3D%2715%27%20ry%3D%278%27%20fill%3D%27%23C99A7C%27%20transform%3D%27rotate%28-25%2091%2053%29%27/%3E%0A%3Cellipse%20cx%3D%2760%27%20cy%3D%2770%27%20rx%3D%2731%27%20ry%3D%2736%27%20fill%3D%27%23D9AE8F%27/%3E%3Cellipse%20cx%3D%2760%27%20cy%3D%2789%27%20rx%3D%2722%27%20ry%3D%2718%27%20fill%3D%27%23F5E1D0%27/%3E%0A%3Ccircle%20cx%3D%2748%27%20cy%3D%2763%27%20r%3D%274%27%20fill%3D%27%233A3A48%27/%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%2763%27%20r%3D%274%27%20fill%3D%27%233A3A48%27/%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2783%27%20r%3D%279%27%20fill%3D%27%23E0647A%27/%3E%0A%3Cpath%20d%3D%27M51%2097Q60%20103%2069%2097%27%20stroke%3D%27%238C5E48%27%20stroke-width%3D%273%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+.internacional-contenido{max-width:640px}
+.solicitud-inline::after{content:"";margin-left:auto;width:140px;height:72px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20156%2080%27%3E%3Crect%20x%3D%276%27%20y%3D%2738%27%20width%3D%2746%27%20height%3D%2740%27%20rx%3D%274%27%20fill%3D%27%23A9D3BC%27/%3E%3Crect%20x%3D%2725.0%27%20y%3D%2738%27%20width%3D%278%27%20height%3D%2740%27%20fill%3D%27%23D9667A%27/%3E%3Cpath%20d%3D%27M29.0%2038q-18%20-18%20-16%20-2q2%206%2016%202q18%20-18%2016%20-2q-2%206%20-16%202%27%20fill%3D%27%23D9667A%27/%3E%3Crect%20x%3D%2756%27%20y%3D%2724%27%20width%3D%2750%27%20height%3D%2754%27%20rx%3D%274%27%20fill%3D%27%23EBA5AE%27/%3E%3Crect%20x%3D%2777.0%27%20y%3D%2724%27%20width%3D%278%27%20height%3D%2754%27%20fill%3D%27%23FFF3D6%27/%3E%3Cpath%20d%3D%27M81.0%2024q-18%20-18%20-16%20-2q2%206%2016%202q18%20-18%2016%20-2q-2%206%20-16%202%27%20fill%3D%27%23FFF3D6%27/%3E%3Crect%20x%3D%27110%27%20y%3D%2746%27%20width%3D%2740%27%20height%3D%2732%27%20rx%3D%274%27%20fill%3D%27%23AFCBE8%27/%3E%3Crect%20x%3D%27126.0%27%20y%3D%2746%27%20width%3D%278%27%20height%3D%2732%27%20fill%3D%27%23F2D58F%27/%3E%3Cpath%20d%3D%27M130.0%2046q-18%20-18%20-16%20-2q2%206%2016%202q18%20-18%2016%20-2q-2%206%20-16%202%27%20fill%3D%27%23F2D58F%27/%3E%3C/svg%3E") center/contain no-repeat}
+@media (max-width:1000px){.internacional-contenido::after{right:0;bottom:-130px;width:110px;height:110px}}
+@media (max-width:640px){.solicitud-inline::after{margin:0 auto}}
+
+/* ===== Encabezado: estrella de Belén y Reyes Magos ===== */
+.hero::before{content:"";position:absolute;z-index:2;top:14px;right:5%;width:130px;height:130px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20120%27%20%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2745%27%20r%3D%2726%27%20fill%3D%27%23FFF3C4%27%20opacity%3D%27.35%27/%3E%0A%3Cpath%20d%3D%27M60%202L66%2038L104%2045L66%2052L60%20118L54%2052L16%2045L54%2038Z%27%20fill%3D%27%23FFE9A3%27/%3E%0A%3Cpath%20d%3D%27M38%2023L60%2040L82%2023L65%2045L82%2067L60%2050L38%2067L55%2045Z%27%20fill%3D%27%23FFF6D5%27/%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2745%27%20r%3D%278%27%20fill%3D%27%23fff%27/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+.hero-texto{top:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding-bottom:150px}
+.hero{height:clamp(440px,48vw,520px)}
+.hero{isolation:isolate}
+.hero::after{background:
+    radial-gradient(circle at 20px 30px,#fff 3px,transparent 4px),
+    radial-gradient(circle at 150px 120px,#E8F2FA 2px,transparent 3px),
+    radial-gradient(circle at 90px 80px,#fff 2.5px,transparent 3.5px),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20360%20100%27%20%3E%3Cg%20transform%3D%27translate%280%200%29%27%3E%0A%3Cg%20stroke%3D%27%23A87C5A%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27round%27%20fill%3D%27none%27%3E%3Cpath%20d%3D%27M30%2070L22%2098M40%2072L44%2098M68%2072L62%2098M76%2070L86%2097%27/%3E%3Cpath%20d%3D%27M80%2062Q96%2058%2096%2034%27%20stroke-width%3D%279%27/%3E%3Cpath%20d%3D%27M23%2060Q14%2066%2016%2078%27%20stroke-width%3D%273%27/%3E%3C/g%3E%0A%3Cellipse%20cx%3D%2752%27%20cy%3D%2764%27%20rx%3D%2732%27%20ry%3D%2715%27%20fill%3D%27%23C99A72%27/%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2752%27%20rx%3D%2715%27%20ry%3D%2711%27%20fill%3D%27%23C99A72%27/%3E%0A%3Cellipse%20cx%3D%27101%27%20cy%3D%2733%27%20rx%3D%2711%27%20ry%3D%277%27%20fill%3D%27%23C99A72%27/%3E%0A%3Cpath%20d%3D%27M38%2058Q40%2030%2052%2028Q64%2032%2066%2058Z%27%20fill%3D%27%23D9667A%27/%3E%0A%3Ccircle%20cx%3D%2753%27%20cy%3D%2723%27%20r%3D%277%27%20fill%3D%27%23F1C7A8%27/%3E%3Cpath%20d%3D%27M48%2025Q53%2038%2059%2025Z%27%20fill%3D%27%23fff%27/%3E%0A%3Cpath%20d%3D%27M45%2018L45%207L50%2012L53%205L57%2012L62%207L61%2018Z%27%20fill%3D%27%23F2CF6B%27/%3E%0A%3Crect%20x%3D%2764%27%20y%3D%2740%27%20width%3D%2710%27%20height%3D%279%27%20rx%3D%272%27%20fill%3D%27%23F2CF6B%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28120%200%29%27%3E%0A%3Cg%20stroke%3D%27%23A87C5A%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27round%27%20fill%3D%27none%27%3E%3Cpath%20d%3D%27M30%2070L22%2098M40%2072L44%2098M68%2072L62%2098M76%2070L86%2097%27/%3E%3Cpath%20d%3D%27M80%2062Q96%2058%2096%2034%27%20stroke-width%3D%279%27/%3E%3Cpath%20d%3D%27M23%2060Q14%2066%2016%2078%27%20stroke-width%3D%273%27/%3E%3C/g%3E%0A%3Cellipse%20cx%3D%2752%27%20cy%3D%2764%27%20rx%3D%2732%27%20ry%3D%2715%27%20fill%3D%27%23C99A72%27/%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2752%27%20rx%3D%2715%27%20ry%3D%2711%27%20fill%3D%27%23C99A72%27/%3E%0A%3Cellipse%20cx%3D%27101%27%20cy%3D%2733%27%20rx%3D%2711%27%20ry%3D%277%27%20fill%3D%27%23C99A72%27/%3E%0A%3Cpath%20d%3D%27M38%2058Q40%2030%2052%2028Q64%2032%2066%2058Z%27%20fill%3D%27%237FB79A%27/%3E%0A%3Ccircle%20cx%3D%2753%27%20cy%3D%2723%27%20r%3D%277%27%20fill%3D%27%23C98E68%27/%3E%3Cpath%20d%3D%27M48%2025Q53%2038%2059%2025Z%27%20fill%3D%27%237A5238%27/%3E%0A%3Cpath%20d%3D%27M45%2018L45%207L50%2012L53%205L57%2012L62%207L61%2018Z%27%20fill%3D%27%23F2CF6B%27/%3E%0A%3Crect%20x%3D%2764%27%20y%3D%2740%27%20width%3D%2710%27%20height%3D%279%27%20rx%3D%272%27%20fill%3D%27%23F2CF6B%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28240%200%29%27%3E%0A%3Cg%20stroke%3D%27%23A87C5A%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27round%27%20fill%3D%27none%27%3E%3Cpath%20d%3D%27M30%2070L22%2098M40%2072L44%2098M68%2072L62%2098M76%2070L86%2097%27/%3E%3Cpath%20d%3D%27M80%2062Q96%2058%2096%2034%27%20stroke-width%3D%279%27/%3E%3Cpath%20d%3D%27M23%2060Q14%2066%2016%2078%27%20stroke-width%3D%273%27/%3E%3C/g%3E%0A%3Cellipse%20cx%3D%2752%27%20cy%3D%2764%27%20rx%3D%2732%27%20ry%3D%2715%27%20fill%3D%27%23C99A72%27/%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2752%27%20rx%3D%2715%27%20ry%3D%2711%27%20fill%3D%27%23C99A72%27/%3E%0A%3Cellipse%20cx%3D%27101%27%20cy%3D%2733%27%20rx%3D%2711%27%20ry%3D%277%27%20fill%3D%27%23C99A72%27/%3E%0A%3Cpath%20d%3D%27M38%2058Q40%2030%2052%2028Q64%2032%2066%2058Z%27%20fill%3D%27%238DAEDC%27/%3E%0A%3Ccircle%20cx%3D%2753%27%20cy%3D%2723%27%20r%3D%277%27%20fill%3D%27%238A5A42%27/%3E%3Cpath%20d%3D%27M48%2025Q53%2038%2059%2025Z%27%20fill%3D%27%2333251F%27/%3E%0A%3Cpath%20d%3D%27M45%2018L45%207L50%2012L53%205L57%2012L62%207L61%2018Z%27%20fill%3D%27%23F2CF6B%27/%3E%0A%3Crect%20x%3D%2764%27%20y%3D%2740%27%20width%3D%2710%27%20height%3D%279%27%20rx%3D%272%27%20fill%3D%27%23F2CF6B%27/%3E%3C/g%3E%3C/svg%3E") right 6% bottom 62px/min(360px,88%) auto no-repeat,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201000%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2055Q150%205%20330%2048T700%2040Q860%2015%201000%2050V100H0Z%27%20fill%3D%27%23E9CFA6%27%20opacity%3D%27.85%27/%3E%0A%3Cpath%20d%3D%27M0%2080Q220%2050%20450%2078T1000%2070V100H0Z%27%20fill%3D%27%23F4E1BD%27/%3E%3C/svg%3E") left bottom/100% 100px no-repeat,
+    linear-gradient(180deg,rgba(40,48,86,.45) 0%,rgba(40,62,86,.7) 100%);
+  background-size:200px 200px,300px 300px,150px 150px,min(360px,88%) auto,100% 100px,100% 100%;
+  background-repeat:repeat,repeat,repeat,no-repeat,no-repeat,no-repeat;
+  background-position:0 0,0 0,0 0,right 6% bottom 62px,left bottom,0 0;
+  animation:nevarPortada 18s linear infinite}
+@keyframes nevarPortada{
+  from{background-position:0 0,0 0,0 0,right 6% bottom 62px,left bottom,0 0}
+  to{background-position:0 600px,0 600px,0 600px,right 6% bottom 62px,left bottom,0 0}}
+@media (max-width:640px){.hero{height:440px}.hero::before{width:64px;height:64px;top:6px;right:8px}.hero-texto{padding-bottom:170px}.hero-texto p{font-size:12px;padding-right:40px}}
+@media (prefers-reduced-motion:reduce){.hero::after{animation:none}}
