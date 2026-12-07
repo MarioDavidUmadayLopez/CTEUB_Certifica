@@ -71,40 +71,103 @@ main{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
 .btn-solicitud{padding:10px 18px;background:#fff;border:1.5px solid var(--vino);color:var(--vino);text-decoration:none;border-radius:8px;font-weight:600;font-size:14px;white-space:nowrap;transition:background .2s,color .2s,transform .15s}
 .btn-solicitud:hover{background:var(--vino);color:#fff;transform:translateY(-1px)}
 
-/* INTERNACIONAL */
-.internacional{margin-top:64px;background:radial-gradient(120% 120% at 15% 0%,var(--noche-2) 0%,var(--noche) 60%);border-radius:18px;padding:clamp(32px,6vw,64px);color:#EDEBE4;position:relative;overflow:hidden}
-.internacional::before{content:"";position:absolute;top:-40%;right:-10%;width:420px;height:420px;border:1px solid rgba(212,175,90,.25);border-radius:50%}
-.internacional::after{content:"";position:absolute;bottom:-30%;right:8%;width:280px;height:280px;border:1px solid rgba(212,175,90,.15);border-radius:50%}
-.internacional-contenido{position:relative;max-width:640px}
-.internacional p.eyebrow{color:var(--oro-noche);font-size:14px;margin:0 0 10px;font-weight:500}
-.internacional h2{font-size:clamp(26px,3.4vw,36px);color:#fff;margin-bottom:14px}
-.internacional .desc{color:#C7C6C0;font-size:15px;margin-bottom:28px;max-width:520px}
-.formularios-intl{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:36px}
-.btn-outline-noche{padding:11px 20px;border:1.5px solid var(--oro-noche);color:var(--oro-noche);background:rgba(212,175,90,.06);text-decoration:none;border-radius:8px;font-weight:600;font-size:14px;white-space:nowrap;transition:background .2s,color .2s,transform .15s}
-.btn-outline-noche:hover{background:var(--oro-noche);color:#1C1400;transform:translateY(-1px)}
-.buscar-internacional{display:flex;gap:12px;flex-wrap:wrap;max-width:460px}
-.buscar-internacional input{flex:1;min-width:200px;padding:13px 16px;border-radius:8px;border:1px solid rgba(237,235,228,.25);background:rgba(255,255,255,.06);color:#fff;font-size:15px;font-family:var(--sans);transition:border-color .2s,box-shadow .2s}
-.buscar-internacional input::placeholder{color:#9A9C9C}
-.buscar-internacional input:focus{border-color:var(--oro-noche);box-shadow:0 0 0 3px rgba(212,175,90,.18)}
-.buscar-internacional button{padding:13px 24px;border:none;border-radius:8px;background:var(--oro-noche);color:#1C1400;font-weight:700;font-size:15px;cursor:pointer;transition:background .2s,transform .15s}
-.buscar-internacional button:hover{background:#E4C374;transform:translateY(-1px)}
-.resultado-intl{margin-top:20px;max-width:460px}
-.resultado-intl .ok-box{background:rgba(47,122,79,.16);border:1px solid rgba(47,122,79,.5);border-radius:10px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;animation:aparecer .3s ease}
-.resultado-intl .ok-box a{background:var(--verde-ok);color:#fff;text-decoration:none;padding:9px 16px;border-radius:6px;font-weight:600;font-size:14px;white-space:nowrap;transition:background .2s}
-.resultado-intl .ok-box a:hover{background:#256640}
-.resultado-intl .error-box{background:rgba(178,58,58,.16);border:1px solid rgba(178,58,58,.5);border-radius:10px;padding:14px 16px;font-size:14px;color:#F3D2D2;animation:aparecer .3s ease}
+/* ===== BLOQUES INFERIORES: verificar, promoción, conferencias, calendario y reporte ===== */
+[hidden]{display:none!important}
+.seccion{margin-top:56px}
+.caja{background:#fff;border:1px solid var(--papel-borde);border-radius:14px;padding:clamp(20px,3.5vw,32px)}
+.caja h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}
+.caja .sub{margin:0 0 20px;font-size:15px;color:#565A66}
+.campo{display:grid;gap:6px;min-width:0}
+.campo label{font-size:13px;font-weight:600;color:#565A66}
+.campo input,.campo select{width:100%;min-height:46px;padding:11px 14px;border-radius:8px;border:1px solid #D3D0C4;font-size:15px;font-family:var(--sans);background:#fff;color:var(--tinta);transition:border-color .2s,box-shadow .2s}
+.campo input:focus,.campo select:focus{border-color:var(--vino);box-shadow:0 0 0 3px rgba(122,31,53,.12)}
+.btn-vino{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 22px;border:none;border-radius:8px;background:var(--vino);color:#fff;font-weight:600;font-size:15px;font-family:var(--sans);cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .2s,transform .15s}
+.btn-vino:hover{background:var(--vino-oscuro);transform:translateY(-1px)}
+.btn-borde{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 16px;border:1.5px solid var(--vino);border-radius:8px;background:#fff;color:var(--vino);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.btn-borde:hover{background:var(--vino);color:#fff}
+.insignia{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;letter-spacing:.06em;padding:5px 12px;border-radius:999px}
+.insignia.ok{background:#E3F1E8;color:var(--verde-ok)}
+.insignia.void{background:#ECE9E9;color:#4B4244;border:1px dashed #4B4244}
+.res-error{margin:0;font-size:14px;font-weight:600;color:var(--rojo-error)}
+.res-buscando{margin:0;font-size:14px;color:#8A8D97}
+
+/* Verificar */
+.ver-form{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:12px;align-items:end}
+.ver-res{margin-top:16px}
+.res-item{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:16px 18px;border:1px solid var(--papel-borde);border-radius:10px;background:var(--papel)}
+.res-item h3{font:600 16px/1.35 var(--sans)}
+.res-item p{margin:3px 0 0;font-size:13px;color:#565A66}
+.res-lado{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+
+/* Promoción navideña */
+.promo-navidad{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;background:radial-gradient(120% 140% at 10% 0%,var(--noche-2) 0%,var(--noche) 62%);color:#EDEBE4;border-radius:16px;padding:22px clamp(20px,4vw,32px)}
+.promo-navidad h2{font-size:clamp(18px,3vw,24px);color:#fff;text-transform:uppercase;letter-spacing:.03em}
+.promo-navidad p{margin:2px 0 0;font-size:14px;font-weight:500;color:var(--oro-noche)}
+.cuenta{display:flex;gap:8px}
+.cuenta div{min-width:68px;text-align:center;padding:8px 6px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(212,175,90,.28)}
+.cuenta b{display:block;font:700 30px/1.1 var(--serif);font-variant-numeric:tabular-nums;color:#fff}
+.cuenta span{font-size:12px;color:#C7C6C0}
+
+/* Conferencias */
+.conf-rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:20px}
+.conf-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.conf-card .sub{margin:0}
+.etiqueta{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}
+.etiqueta.gratis{background:#E3F1E8;color:var(--verde-ok)}
+.etiqueta.paga{background:#F6E7EA;color:var(--vino)}
+.conf-nota{margin:0;font-size:13px;color:#565A66}
+.conf-busca{width:100%;margin-top:6px;padding-top:18px;border-top:1px dashed var(--papel-borde)}
+.conf-busca .etq{margin:0 0 10px;font-size:14px;font-weight:600}
+.conf-busca .fila{display:flex;flex-wrap:wrap;gap:10px}
+.conf-busca .fila input{flex:1;min-width:180px;min-height:46px;padding:11px 14px;border-radius:8px;border:1px solid #D3D0C4;font-size:15px;font-family:var(--sans)}
+.conf-busca .fila input:focus{border-color:var(--vino);box-shadow:0 0 0 3px rgba(122,31,53,.12)}
+.res-intl{margin-top:14px}
+.res-intl .res-ok{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;border:1px solid rgba(47,122,79,.4);background:#EAF5EE;border-radius:10px}
+.res-intl .res-bad{padding:14px 16px;border:1px solid rgba(178,58,58,.35);background:#FBEDED;border-radius:10px;font-size:14px;color:#7B2A2A}
+
+/* Calendario y reporte */
+.dos{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.filtro{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #D3D0C4;background:#fff;font-family:var(--sans);font-weight:600;font-size:14px;color:var(--tinta);cursor:pointer;transition:background .2s,color .2s}
+.filtro[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.cal{list-style:none;margin:0;padding:0}
+.cal-mes{padding:16px 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B7080}
+.cal-ev{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--papel-borde)}
+.cal-fecha{display:grid;place-items:center;align-content:center;height:62px;border-radius:10px;background:#F6E7EA;color:var(--vino);line-height:1}
+.cal-fecha b{font:700 24px var(--serif);font-variant-numeric:tabular-nums}
+.cal-fecha span{margin-top:3px;font-size:11px;font-weight:700;letter-spacing:.08em}
+.cal-ev h3{font:600 16px/1.35 var(--sans)}
+.cal-meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:5px;font-size:13px;color:#565A66}
+.cal-meta span{display:inline-flex;align-items:center;gap:5px}
+.modo{padding:2px 10px;border-radius:999px;background:#EEEAE0;color:var(--tinta);font-weight:700;font-size:12px}
+.modo.pres{background:#F6E7EA;color:var(--vino)}
+.cal-para{margin:4px 0 0;font-size:13px;color:#565A66}
+.cal-vacio{padding:18px 0;font-size:14px;color:#565A66}
+.pasos{margin:0 0 18px;padding-left:20px;display:grid;gap:4px;font-size:14px;color:#565A66}
+.rep-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.rep-ok{margin-top:14px;padding:14px 16px;border-radius:10px;background:#EAF5EE;border:1px solid rgba(47,122,79,.4);font-size:14px;color:#1F4F34}
+.rep-nota{margin:12px 0 0;font-size:13px;color:#565A66}
+@media(min-width:560px){.rep-grid.dos-c{grid-template-columns:1fr 1fr}.rep-grid .completo{grid-column:1/-1}}
+@media(min-width:920px){.dos{grid-template-columns:1.1fr 1fr}}
+@media(max-width:760px){.ver-form{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.cuenta div{min-width:58px}.cuenta b{font-size:25px}}
 
 /* FOOTER */
-.footer{margin-top:64px;background:var(--noche);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:20px clamp(20px,5vw,40px);color:#C7C6C0;font-size:14px}
+.footer{margin-top:64px;background:var(--noche);padding:34px clamp(20px,5vw,40px) 22px;color:#C7C6C0;font-size:14px;display:grid;gap:22px;justify-items:center;text-align:center}
+.lema{margin:0;max-width:62ch;font:600 clamp(17px,2.2vw,21px)/1.4 var(--serif);color:#fff;text-wrap:balance}
+.footer-fila{width:100%;max-width:1080px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);text-align:left}
 .footer-right a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);margin-left:10px;font-size:18px;color:#fff;text-decoration:none;transition:.2s}
 .footer-right a:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
 .bi-facebook{color:#4C8DFF}.bi-tiktok{color:#fff}.bi-youtube{color:#FF5C5C}
 .bi-telegram{color:#4FB6E0}.bi-whatsapp{color:#3FCB6E}.bi-instagram{color:#E28FA0}
+@media(max-width:640px){.footer-fila{justify-content:center;text-align:center}.footer-right a{margin:0 5px}}
+
 @media (max-width:640px){.bloque-buscador{margin-top:-28px}.footer{flex-direction:column;text-align:center}}
   </style>
   <link rel="stylesheet" href="navidad.css">
 </head>
 <body>
+
 
 <!-- HERO -->
 <section class="hero">
@@ -116,7 +179,6 @@ main{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
 </section>
 
 <main>
-
   <!-- BLOQUE 1: BUSCADOR UNIFICADO -->
   <section class="bloque-buscador">
     <div class="panel-buscador">
@@ -315,23 +377,112 @@ main{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
     </div>
   </section>
 
-  <!-- BLOQUE 2: CONFERENCIAS INTERNACIONALES -->
-  <section class="internacional" id="internacional">
-    <div class="internacional-contenido">
-      <p class="eyebrow">Conferencias Internacionales</p>
-      <h2>Congreso Internacional: Liderazgo Administrativo</h2>
-      <p class="desc">Está por comenzar este sábado 03 de octubre.</p>
+  <!-- BLOQUE 2: VERIFICAR UN CERTIFICADO -->
+  <section class="seccion" id="verificar">
+    <div class="caja">
+      <h2>Verificar un certificado</h2>
+      <p class="sub">Elija el taller e ingrese su CI, RDA o celular para comprobar si su certificado es válido.</p>
+      <form class="ver-form" id="verForm" novalidate>
+        <div class="campo">
+          <label for="verTaller">Taller</label>
+          <select id="verTaller"></select>
+        </div>
+        <div class="campo">
+          <label for="verDoc">CI, RDA o celular</label>
+          <input id="verDoc" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej: 1234567">
+        </div>
+        <button class="btn-vino" type="submit">Verificar</button>
+      </form>
+      <div class="ver-res" id="verRes" aria-live="polite"></div>
+    </div>
+  </section>
 
-      <div class="formularios-intl">
-        <a href="https://forms.gle/PqR9K6HnAyjpzaG28" target="_blank" rel="noopener" class="btn-outline-noche">Formulario para Maestros Normalistas</a>
+  <!-- BLOQUE 3: PROMOCIÓN NAVIDEÑA Y CONFERENCIAS -->
+  <section class="seccion" id="conferencias">
+    <div class="promo-navidad">
+      <div>
+        <h2>Promoción navideña</h2>
+        <p id="promoTexto">Finaliza dentro de</p>
       </div>
-
-      <div class="buscar-internacional">
-        <input type="text" id="ciIntl" placeholder="Ej: 1234567" inputmode="numeric">
-        <button onclick="buscarInternacional()">Buscar</button>
+      <div class="cuenta" id="cuenta" role="timer" aria-live="off">
+        <div><b id="cd-d">00</b><span>días</span></div>
+        <div><b id="cd-h">00</b><span>horas</span></div>
+        <div><b id="cd-m">00</b><span>min</span></div>
+        <div><b id="cd-s">00</b><span>seg</span></div>
       </div>
+    </div>
 
-      <div id="resultadoIntl" class="resultado-intl"></div>
+    <div class="conf-rejilla">
+      <article class="caja conf-card">
+        <span class="etiqueta gratis">Gratuito</span>
+        <h2>Conferencias nacionales</h2>
+        <p class="sub">Solicitar certificado</p>
+        <a class="btn-vino" href="https://docs.google.com/forms/d/e/1FAIpQLSeaYzjUbMMd8ETxavg0eYWyxqnN3s9t7lXDws-QNlSY5qyHaA/viewform?usp=dialog" target="_blank" rel="noopener">Enviar formulario</a>
+        <p class="conf-nota">Formulario general de solicitud de certificados.</p>
+      </article>
+
+      <article class="caja conf-card">
+        <span class="etiqueta paga">De paga</span>
+        <h2>Conferencias internacionales</h2>
+        <p class="sub">Solicitar certificado</p>
+        <a class="btn-vino" href="https://forms.gle/PqR9K6HnAyjpzaG28" target="_blank" rel="noopener">Enviar formulario</a>
+        <p class="conf-nota">Formulario para Maestros Normalistas · Congreso Internacional: Liderazgo Administrativo.</p>
+        <div class="conf-busca">
+          <p class="etq">¿Ya participó? Busque su certificado</p>
+          <form class="fila" onsubmit="event.preventDefault();buscarInternacional()">
+            <input type="text" id="ciIntl" placeholder="Ej: 1234567" inputmode="numeric" aria-label="Su CI">
+            <button class="btn-vino" type="submit">Buscar</button>
+          </form>
+          <div id="resultadoIntl" class="res-intl" aria-live="polite"></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- BLOQUE 4: CALENDARIO Y REPORTE DE ERRORES -->
+  <section class="seccion dos">
+    <div class="caja" id="calendario">
+      <h2>Calendario de talleres próximos</h2>
+      <p class="sub">Fechas y modalidades de los talleres que se vienen.</p>
+      <div class="filtros" id="calFiltros" role="group" aria-label="Filtrar por modalidad">
+        <button class="filtro" type="button" data-modo="todos" aria-pressed="true">Todos</button>
+        <button class="filtro" type="button" data-modo="Presencial" aria-pressed="false">Presencial</button>
+        <button class="filtro" type="button" data-modo="Virtual" aria-pressed="false">Virtual</button>
+      </div>
+      <ul class="cal" id="calLista"></ul>
+    </div>
+
+    <div class="caja" id="reportar">
+      <h2>Reportar un error</h2>
+      <p class="sub">¿Su nombre o su CI están mal escritos, o falta un certificado? Cuéntenos y lo corregimos.</p>
+      <ol class="pasos">
+        <li>Complete el reporte; se abre WhatsApp con el mensaje listo.</li>
+        <li>La C.T.E.U.B. revisa su caso con la lista de asistencia.</li>
+        <li>Le avisamos y el certificado se corrige.</li>
+      </ol>
+      <form id="repForm" novalidate>
+        <div class="rep-grid dos-c">
+          <div class="campo completo"><label for="repNombre">Nombre completo correcto</label><input id="repNombre" autocomplete="name"></div>
+          <div class="campo"><label for="repCI">CI</label><input id="repCI" inputmode="numeric" autocomplete="off"></div>
+          <div class="campo"><label for="repTaller">Taller y año (opcional)</label><input id="repTaller" placeholder="Ej: Rol Sindical, 2025"></div>
+          <div class="campo completo"><label for="repTipo">¿Qué está mal?</label>
+            <select id="repTipo">
+              <option value="">Elija una opción</option>
+              <option>Nombre mal escrito</option>
+              <option>CI incorrecto</option>
+              <option>Taller o fecha incorrectos</option>
+              <option>Mi certificado no aparece</option>
+              <option>Aparece como ANULADO y es un error</option>
+              <option>Otro</option>
+            </select></div>
+          <div class="campo"><label for="repMal">Cómo aparece ahora (opcional)</label><input id="repMal" placeholder="Ej: Maria Quispe"></div>
+          <div class="campo"><label for="repBien">Cómo debe aparecer</label><input id="repBien" placeholder="Ej: María Quispe Mamani"></div>
+          <div class="completo"><button class="btn-vino" type="submit"><i class="bi bi-whatsapp" aria-hidden="true"></i> Enviar reporte por WhatsApp</button></div>
+        </div>
+        <p class="res-error" id="repErr" role="alert" hidden style="margin-top:12px"></p>
+      </form>
+      <div class="rep-ok" id="repOk" hidden>Se abrió WhatsApp con su reporte. Envíelo y adjunte ahí la foto de su carnet si es necesario.</div>
+      <p class="rep-nota">Para una foto de carnet o comprobante, adjúntela directamente en el chat de WhatsApp.</p>
     </div>
   </section>
 
@@ -339,14 +490,17 @@ main{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
 
 <!-- FOOTER -->
 <footer class="footer">
-  <div class="footer-left">Desarrollado por el Dpto de Comunicación de la C.T.E.U.B. © 2026 — Todos los derechos reservados</div>
-  <div class="footer-right">
-    <a href="https://www.facebook.com/cteuboficial/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-    <a href="https://www.tiktok.com/@cteubbolivia?lang=es" target="_blank" rel="noopener" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
-    <a href="https://www.youtube.com/@C.T.E.U.B.CONFEDERACION" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
-    <a href="https://t.me/cteub_bolivia" target="_blank" rel="noopener" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
-    <a href="https://wa.me/59169942970?text=Hola%20C.T.E.U.B.%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-    <a href="https://www.instagram.com/cteub_bolivia/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+  <p class="lema">“Luchamos por una Educación que nos enseñe a pensar y no por una Educación que nos enseñe a obedecer”</p>
+  <div class="footer-fila">
+    <div class="footer-left">Desarrollado por el Dpto de Comunicación de la C.T.E.U.B. © 2026 — Todos los derechos reservados</div>
+    <div class="footer-right">
+      <a href="https://www.facebook.com/cteuboficial/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+      <a href="https://www.tiktok.com/@cteubbolivia?lang=es" target="_blank" rel="noopener" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+      <a href="https://www.youtube.com/@C.T.E.U.B.CONFEDERACION" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+      <a href="https://t.me/cteub_bolivia" target="_blank" rel="noopener" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+      <a href="https://wa.me/59169942970?text=Hola%20C.T.E.U.B.%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+      <a href="https://www.instagram.com/cteub_bolivia/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+    </div>
   </div>
 </footer>
 
@@ -363,7 +517,7 @@ main{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
   }
 
   // ---------- Función común: busca un valor en el CSV y devuelve el link (o null) ----------
- const cacheCSV = new Map();
+const cacheCSV = new Map();
 
 function leerCSV(url){
   if(!cacheCSV.has(url)){
@@ -386,6 +540,18 @@ async function consultarCSV(url, valor, colCI = 0, colLink = 1){
   return fila ? (fila[colLink] || "") : null;
 }
 
+// Interpreta la columna "Link" de la hoja:
+//   un enlace (https://...)  -> VÁLIDO
+//   la palabra ANULADO       -> NULO
+//   vacío u otra cosa        -> no se encontró certificado
+function tipoCert(v){
+  if(v === null || v === "") return "nada";
+  if(/^anulad[oa]$/i.test(v)) return "nulo";
+  if(/^https?:\/\//i.test(v)) return "valido";
+  return "nada";
+}
+const attr = s => String(s).replace(/"/g, "%22");
+
 async function buscarEnLista(lista, valor){
   lista.forEach(cert => {
     document.getElementById(cert.estado).innerHTML = "<span class='buscando'>Buscando certificado...</span>";
@@ -404,16 +570,22 @@ async function buscarEnLista(lista, valor){
 
     if(res.status === "rejected"){
       console.error(res.reason);
-      estado.innerHTML = "<span class='error'>En Trámite</span>";
-    }else if(res.value === null){
-      estado.innerHTML = "<span class='error'>Falcificado</span>";
-    }else{
-      estado.innerHTML = "<span class='ok'>Certificado Válido</span>";
+      estado.innerHTML = "<span class='error'>Error consultando base de datos</span>";
+      return;
+    }
+    const tipo = tipoCert(res.value);
+    if(tipo === "valido"){
+      estado.innerHTML = "<span class='ok'>✔ VÁLIDO</span>";
       btn.href = res.value;
       btn.style.display = "inline-block";
+    }else if(tipo === "anulado"){
+      estado.innerHTML = "<span class='error'>✖ ANULADO</span>";
+    }else{
+      estado.innerHTML = "<span class='error'>No se encontró certificado</span>";
     }
   });
 }
+
 
   // ---------- Talleres 2025 ----------
   const certificados = [
@@ -431,6 +603,7 @@ async function buscarEnLista(lista, valor){
   // ---------- Estudiantes ESFM-U.A. ----------
   // 👇 SOLO CAMBIA ESTE LINK (CSV publicado). Hoja ordenada así: columna A = CI, columna B = Link
   const URL_ESFM = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSGnYrCls4hCIqm0_32L6R-j0Wg8RJUqgJUDbxBye3px8Q-ljz62HsBK39bFKxNz22cUd8HMFxlT9Kr/pub?gid=0&single=true&output=csv";
+
 
   const certificadosESFM = [
     {url:URL_ESFM, colCI:0, colLink:1, estado:"estadoESFM", link:"linkESFM"},
@@ -522,6 +695,185 @@ async function buscarEnLista(lista, valor){
   [...certificados, ...certificadosRDA, ...certificadosESFM, expositor]
     .forEach(hoja => leerCSV(hoja.url)
       .catch(e => console.warn("No se pudo precargar:", hoja.url, e)));
+  // =====================================================================
+  //  BLOQUES NUEVOS: verificar, promoción, calendario y reporte de errores
+  // =====================================================================
+
+  // 👇 Fecha y hora en que termina la promoción navideña (hora de Bolivia, -04:00)
+  const PROMO_FIN = new Date("2026-12-25T23:59:59-04:00").getTime();
+
+  // 👇 Número de WhatsApp que recibe los reportes de error (sin + ni espacios)
+  const WHATSAPP_REPORTES = "59169942970";
+
+  // 👇 EDITE AQUÍ los talleres próximos. Los de abajo son EJEMPLOS: reemplácelos antes de publicar.
+  //    Los que ya pasaron se ocultan solos. Formato de fecha: AAAA-MM-DD
+  const EVENTOS = [
+    {fecha:"2027-01-23", hora:"09:00", titulo:"Planificación curricular 2027", modo:"Presencial", lugar:"La Paz", horas:16, para:"Maestros normalistas y facilitadores"},
+    {fecha:"2027-01-30", hora:"15:00", titulo:"Evaluación formativa en el aula", modo:"Virtual", lugar:"Plataforma Zoom", horas:8, para:"Todos los perfiles"},
+    {fecha:"2027-02-13", hora:"08:30", titulo:"Educación inclusiva en la escuela", modo:"Presencial", lugar:"Cochabamba", horas:20, para:"Maestros normalistas y estudiantes ESFM"},
+    {fecha:"2027-03-06", hora:"19:00", titulo:"Derechos laborales del magisterio", modo:"Virtual", lugar:"Plataforma Zoom", horas:8, para:"Todos los perfiles"}
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const MESES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+
+  // ---------- Verificar un certificado ----------
+  (function(){
+    const sel = document.getElementById("verTaller");
+    const inp = document.getElementById("verDoc");
+    const out = document.getElementById("verRes");
+    const catalogo = [];
+
+    // El listado de talleres se arma solo, con los títulos de las tarjetas de cada pestaña
+    sel.innerHTML = '<option value="">Elija un taller</option>';
+    [
+      {titulo:"Talleres 2025", panel:"panel-maestros", lista:certificados},
+      {titulo:"Talleres 2026", panel:"panel-rda", lista:certificadosRDA},
+      {titulo:"Estudiantes ESFM-U.A.", panel:"panel-esfm", lista:certificadosESFM}
+    ].forEach(g => {
+      const nombres = [...document.querySelectorAll("#" + g.panel + " .card h3")].map(h => h.textContent.trim());
+      const og = document.createElement("optgroup");
+      og.label = g.titulo;
+      g.lista.forEach((c, i) => {
+        if(!nombres[i]) return;
+        const o = document.createElement("option");
+        o.value = catalogo.length;
+        o.textContent = nombres[i];
+        og.appendChild(o);
+        catalogo.push({url:c.url, colCI:c.colCI, colLink:c.colLink, titulo:nombres[i], grupo:g.titulo});
+      });
+      sel.appendChild(og);
+    });
+    const ogE = document.createElement("optgroup");
+    ogE.label = "Expositores";
+    const oE = document.createElement("option");
+    oE.value = catalogo.length;
+    oE.textContent = "Certificado de expositor (use su celular)";
+    ogE.appendChild(oE);
+    sel.appendChild(ogE);
+    catalogo.push({url:expositor.url, colCI:0, colLink:1, titulo:"Certificado de expositor", grupo:"Expositores"});
+
+    function tarjeta(c, insignia, extra){
+      return '<div class="res-item"><div><h3>' + esc(c.titulo) + '</h3><p>' + esc(c.grupo) + '</p></div><div class="res-lado">' + insignia + extra + '</div></div>';
+    }
+
+    document.getElementById("verForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const c = catalogo[sel.value];
+      const doc = inp.value.trim();
+      if(!c){ out.innerHTML = '<p class="res-error">Elija el taller que quiere verificar.</p>'; sel.focus(); return; }
+      if(!doc){ out.innerHTML = '<p class="res-error">Escriba su CI, RDA o celular.</p>'; inp.focus(); return; }
+      out.innerHTML = '<p class="res-buscando">Buscando certificado...</p>';
+      try{
+        const v = await consultarCSV(c.url, doc, c.colCI, c.colLink);
+        const tipo = tipoCert(v);
+        if(tipo === "valido"){
+          out.innerHTML = tarjeta(c, '<span class="insignia ok">✔ VÁLIDO</span>', '<a class="btn-vino" href="' + attr(v) + '" target="_blank" rel="noopener">Ver certificado</a>');
+        }else if(tipo === "anulado"){
+          out.innerHTML = tarjeta(c, '<span class="insignia void">✖ ANULADO</span>', '<a class="btn-borde" href="#reportar">Reportar un error</a>');
+        }else{
+          out.innerHTML = '<p class="res-error">No encontramos un certificado con ese dato en este taller. Revise el número o <a href="#reportar">repórtelo</a>.</p>';
+        }
+      }catch(err){
+        console.error(err);
+        out.innerHTML = '<p class="res-error">Error consultando la base de datos. Intente de nuevo en unos minutos.</p>';
+      }
+    });
+  })();
+
+  // ---------- Cuenta regresiva de la promoción ----------
+  (function(){
+    const p = n => String(n).padStart(2, "0");
+    const ids = ["cd-d","cd-h","cd-m","cd-s"].map(i => document.getElementById(i));
+    function tick(){
+      const d = PROMO_FIN - Date.now();
+      if(d <= 0){
+        document.getElementById("cuenta").hidden = true;
+        document.getElementById("promoTexto").textContent = "La promoción navideña finalizó.";
+        return false;
+      }
+      const s = Math.floor(d / 1000);
+      ids[0].textContent = p(Math.floor(s / 86400));
+      ids[1].textContent = p(Math.floor(s % 86400 / 3600));
+      ids[2].textContent = p(Math.floor(s % 3600 / 60));
+      ids[3].textContent = p(s % 60);
+      return true;
+    }
+    if(tick()){
+      const iv = setInterval(() => { if(!tick()) clearInterval(iv); }, 1000);
+    }
+  })();
+
+  // ---------- Calendario de talleres próximos ----------
+  (function(){
+    let modo = "todos";
+    const lista = document.getElementById("calLista");
+    function pintar(){
+      const hoy = new Date(); hoy.setHours(0,0,0,0);
+      const items = EVENTOS.filter(ev => {
+        const [a,m,d] = ev.fecha.split("-").map(Number);
+        return new Date(a, m-1, d) >= hoy && (modo === "todos" || ev.modo === modo);
+      }).sort((x, y) => x.fecha.localeCompare(y.fecha));
+      if(!items.length){
+        lista.innerHTML = '<li class="cal-vacio">No hay talleres programados con ese filtro. Pronto publicaremos nuevas fechas.</li>';
+        return;
+      }
+      let html = "", ultimo = "";
+      items.forEach(ev => {
+        const [a,m,d] = ev.fecha.split("-").map(Number);
+        const clave = MESES[m-1] + " " + a;
+        if(clave !== ultimo){ html += '<li class="cal-mes">' + clave + '</li>'; ultimo = clave; }
+        html += '<li class="cal-ev"><div class="cal-fecha"><b>' + d + '</b><span>' + MESES[m-1].slice(0,3).toUpperCase() + '</span></div><div>' +
+          '<h3>' + esc(ev.titulo) + '</h3><div class="cal-meta">' +
+          '<span class="modo' + (ev.modo === "Presencial" ? " pres" : "") + '">' + esc(ev.modo) + '</span>' +
+          '<span><i class="bi bi-geo-alt" aria-hidden="true"></i>' + esc(ev.lugar) + '</span>' +
+          '<span><i class="bi bi-clock" aria-hidden="true"></i>' + esc(ev.hora) + ' · ' + ev.horas + ' horas</span></div>' +
+          '<p class="cal-para">Para: ' + esc(ev.para) + '</p></div></li>';
+      });
+      lista.innerHTML = html;
+    }
+    document.getElementById("calFiltros").addEventListener("click", e => {
+      const b = e.target.closest(".filtro");
+      if(!b) return;
+      modo = b.getAttribute("data-modo");
+      document.querySelectorAll("#calFiltros .filtro").forEach(x => x.setAttribute("aria-pressed", x === b));
+      pintar();
+    });
+    pintar();
+  })();
+
+  // ---------- Reportar un error (se envía por WhatsApp) ----------
+  (function(){
+    const v = id => document.getElementById(id).value.trim();
+    const err = document.getElementById("repErr");
+    document.getElementById("repForm").addEventListener("submit", e => {
+      e.preventDefault();
+      if(!v("repNombre") || !v("repCI") || !v("repTipo") || !v("repBien")){
+        err.textContent = "Complete su nombre, su CI, el tipo de error y cómo debe aparecer.";
+        err.hidden = false;
+        return;
+      }
+      err.hidden = true;
+      const lineas = [
+        "Reporte de error en certificado - C.T.E.U.B.",
+        "Nombre correcto: " + v("repNombre"),
+        "CI: " + v("repCI"),
+        "Tipo de error: " + v("repTipo")
+      ];
+      if(v("repMal")) lineas.push("Aparece así: " + v("repMal"));
+      lineas.push("Debe decir: " + v("repBien"));
+      if(v("repTaller")) lineas.push("Taller y año: " + v("repTaller"));
+      const a = document.createElement("a");
+      a.href = "https://wa.me/" + WHATSAPP_REPORTES + "?text=" + encodeURIComponent(lineas.join("\n"));
+      a.target = "_blank";
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      document.getElementById("repOk").hidden = false;
+    });
+  })();
+
 </script>
 </body>
 </html>
