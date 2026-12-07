@@ -404,11 +404,11 @@ async function buscarEnLista(lista, valor){
 
     if(res.status === "rejected"){
       console.error(res.reason);
-      estado.innerHTML = "<span class='error'>Error consultando base de datos</span>";
+      estado.innerHTML = "<span class='error'>En Trámite</span>";
     }else if(res.value === null){
-      estado.innerHTML = "<span class='error'>No se encontró certificado</span>";
+      estado.innerHTML = "<span class='error'>Falcificado</span>";
     }else{
-      estado.innerHTML = "<span class='ok'>✔ Si asististe</span>";
+      estado.innerHTML = "<span class='ok'>Certificado Válido</span>";
       btn.href = res.value;
       btn.style.display = "inline-block";
     }
