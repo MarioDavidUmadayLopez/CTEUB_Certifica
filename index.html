@@ -1,3 +1,4 @@
+<==!METADATOS==>
 <!DOCTYPE html>
 <html lang="es"<
 <head>
@@ -168,12 +169,12 @@ main{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
 </head>
 <body>
 
-
+<!-- =================== HTML ================================== -->
 <!-- HERO -->
 <section class="hero">
   <img src="Federaciones.jpeg" alt="Banner institucional C.T.E.U.B.">
   <div class="hero-texto">
-    <p>C.T.E.U.B. · Confederación de Trabajadores de Educación Urbana de Bolivia</p>
+    <p>Confederación de Trabajadores de Educación Urbana de Bolivia</p>
     <h1>Página Oficial de Certificación de la C.T.E.U.B.</h1>
   </div>
 </section>
@@ -184,7 +185,6 @@ main{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
     <div class="panel-buscador">
 
       <div class="tabs">
-        <button class="tab-btn" onclick="cambiarTab('expositores', this)">Expositores</button>
         <button class="tab-btn activo" onclick="cambiarTab('maestros', this)">Talleres 2025</button>
         <button class="tab-btn" onclick="cambiarTab('rda', this)">Talleres 2026</button>
         <button class="tab-btn" onclick="cambiarTab('esfm', this)">Estudiantes ESFM-U.A.</button>
@@ -224,17 +224,7 @@ main{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
         </div>
       </div>
 
-      <!-- PANEL EXPOSITORES -->
-      <div class="tab-panel" id="panel-expositores">
-        <div class="buscar-fila">
-          <input type="text" id="celular" placeholder="Ingrese su número de celular">
-          <button onclick="buscarExpositor()">Buscar</button>
-        </div>
-        <div id="estadoExpositor" class="estado"></div>
-        <a id="linkExpositor" class="descargar" target="_blank" rel="noopener">Descargar Certificado</a>
-      </div>
-
-      <!-- PANEL TALLERES 2026 (RDA/CI) -->
+     <!-- PANEL TALLERES 2026 (RDA/CI) -->
       <div class="tab-panel" id="panel-rda">
         <div class="buscar-fila">
           <input type="text" id="RDA" placeholder="Ingrese su RDA o CI">
@@ -337,15 +327,17 @@ main{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
               <a id="link15" class="descargar" target="_blank" rel="noopener">Descargar Certificado</a>
             </div>
           </div>
+          
           <div class="card">
             <div class="cert-img-wrap"><img src="CuadroCalificacion.jpeg" class="cert-img" alt=""></div>
             <div class="card-cuerpo">
-              <h3>¿Reglamento del Escalafon: Las directrices para el cuadro de calificación</h3>
+              <h3>Reglamento del Escalafon: Las directrices para el cuadro de calificación</h3>
               <h4>Proximamente...</h4>
               <div id="estado16" class="estado"></div>
               <a id="link16" class="descargar" target="_blank" rel="noopener">Descargar Certificado</a>
             </div>
           </div>
+          
         </div>
       </div>
 
@@ -367,28 +359,20 @@ main{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
         </div>
       </div>
 
-      <!-- SOLICITUD (compartida por todas las pestañas)-->
-      <div class="solicitud-inline">
-        <img src="googleform.webp" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;">
-        <p>¿No encuentras tu certificado? Llena tus datos y solicítalo directamente.</p>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeaYzjUbMMd8ETxavg0eYWyxqnN3s9t7lXDws-QNlSY5qyHaA/viewform?usp=dialog" target="_blank" rel="noopener" class="btn-solicitud">Solicitar certificado</a>
-      </div>
-
-    </div>
   </section>
 
   <!-- BLOQUE 2: VERIFICAR UN CERTIFICADO -->
   <section class="seccion" id="verificar">
     <div class="caja">
       <h2>Verificar un certificado</h2>
-      <p class="sub">Elija el taller e ingrese su CI, RDA o celular para comprobar si su certificado es válido.</p>
+      <p class="sub">Elija el taller e ingrese su CI, para comprobar si su certificado es válido.</p>
       <form class="ver-form" id="verForm" novalidate>
         <div class="campo">
           <label for="verTaller">Taller</label>
           <select id="verTaller"></select>
         </div>
         <div class="campo">
-          <label for="verDoc">CI, RDA o celular</label>
+          <label for="verDoc">Cédula de Identidad</label>
           <input id="verDoc" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej: 1234567">
         </div>
         <button class="btn-vino" type="submit">Verificar</button>
@@ -414,28 +398,18 @@ main{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
 
     <div class="conf-rejilla">
       <article class="caja conf-card">
-        <span class="etiqueta gratis">Gratuito</span>
+        <span class="etiqueta gratis">Certificados Gratuitos</span>
         <h2>Conferencias nacionales</h2>
         <p class="sub">Solicitar certificado</p>
         <a class="btn-vino" href="https://docs.google.com/forms/d/e/1FAIpQLSeaYzjUbMMd8ETxavg0eYWyxqnN3s9t7lXDws-QNlSY5qyHaA/viewform?usp=dialog" target="_blank" rel="noopener">Enviar formulario</a>
-        <p class="conf-nota">Formulario general de solicitud de certificados.</p>
       </article>
 
       <article class="caja conf-card">
-        <span class="etiqueta paga">De paga</span>
+        <span class="etiqueta paga">Certificados de Paga</span>
         <h2>Conferencias internacionales</h2>
         <p class="sub">Solicitar certificado</p>
         <a class="btn-vino" href="https://forms.gle/PqR9K6HnAyjpzaG28" target="_blank" rel="noopener">Enviar formulario</a>
-        <p class="conf-nota">Formulario para Maestros Normalistas · Congreso Internacional: Liderazgo Administrativo.</p>
-        <div class="conf-busca">
-          <p class="etq">¿Ya participó? Busque su certificado</p>
-          <form class="fila" onsubmit="event.preventDefault();buscarInternacional()">
-            <input type="text" id="ciIntl" placeholder="Ej: 1234567" inputmode="numeric" aria-label="Su CI">
-            <button class="btn-vino" type="submit">Buscar</button>
-          </form>
-          <div id="resultadoIntl" class="res-intl" aria-live="polite"></div>
-        </div>
-      </article>
+        </article>
     </div>
   </section>
 
