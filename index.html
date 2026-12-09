@@ -382,15 +382,29 @@ main{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
         <a id="linkExpositor" class="descargar" target="_blank" rel="noopener">Descargar Certificado</a>
       </div>
 
-      <!-- PANEL FACILITADORES (aún sin hoja de datos) -->
+     <!-- PANEL FACILITADORES -->
       <div class="tab-panel" id="panel-facilitador">
-        <p class="aviso-perfil">Los certificados de facilitador se publicarán en esta sección. Si participó como facilitador y necesita el suyo, <a href="#reportar">repórtelo aquí</a>.</p>
+        <div class="buscar-fila">
+          <input type="text" id="ciFAC" placeholder="Ingrese su CI">
+          <button onclick="buscarFAC()">Buscar</button>
+        </div>
+        <div class="rejilla">
+          <div class="card">
+            <!-- Para agregar imagen: <div class="cert-img-wrap"><img src="SuImagen.jpeg" class="cert-img" alt=""></div> -->
+            <div class="card-cuerpo">
+              <h3>Nombre del taller (cámbielo aquí)</h3>
+              <div id="estadoFAC1" class="estado"></div>
+              <a id="linkFAC1" class="descargar" target="_blank" rel="noopener">Descargar Certificado</a>
+            </div>
+          </div>
+        </div>
       </div>
 
       </div><!-- /buscador-main -->
       </div><!-- /buscador-grid -->
     </div><!-- /panel-buscador -->
   </section>
+
   
   <!-- BLOQUE 2: VERIFICAR UN CERTIFICADO -->
   <section class="seccion" id="verificar">
@@ -658,6 +672,21 @@ async function buscarEnLista(lista, valor){
   };
 
   function buscarExpositor(){ buscarDesde("celular", [expositor], "Ingrese su número de celular"); }
+
+  // ---------- 👇 Facilitadores ----------
+  const certificadosFAC = [
+    {url:"https://drive.google.com/drive/folders/1eWf2pYdUoj8YSQzMx9yBUtG4C6PKXFwn?usp=drive_link", colCI:0, colLink:1, estado:"estadoFAC1", link:"linkFAC1"},
+  ];
+
+  function buscarFAC(){
+    const lista = certificadosFAC.filter(c => c.url);   // ignora los que aún no tienen link
+    if(!lista.length){ alert("Los certificados de facilitador estarán disponibles pronto."); return; }
+    buscarDesde("ciFAC", lista, "Ingrese su CI");
+  }
+
+
+
+  
 
   // ---------- Talleres 2026 / RDA ----------
   const certificadosRDA = [
