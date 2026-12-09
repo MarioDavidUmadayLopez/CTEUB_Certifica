@@ -66,10 +66,23 @@ main{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
 .descargar{display:none;margin-top:12px;padding:9px 16px;background:var(--verde-ok);color:#fff;text-decoration:none;border-radius:7px;font-weight:600;font-size:14px;transition:background .2s,transform .15s}
 .descargar:hover{background:#256640;transform:translateY(-1px)}
 
-.solicitud-inline{margin-top:32px;padding-top:26px;border-top:1px dashed var(--papel-borde);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.solicitud-inline p{margin:0;font-size:14px;color:#565A66}
-.btn-solicitud{padding:10px 18px;background:#fff;border:1.5px solid var(--vino);color:var(--vino);text-decoration:none;border-radius:8px;font-weight:600;font-size:14px;white-space:nowrap;transition:background .2s,color .2s,transform .15s}
-.btn-solicitud:hover{background:var(--vino);color:#fff;transform:translateY(-1px)}
+/* PERFIL + PESTAÑAS */
+.buscador-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.buscador-main{min-width:0}
+.perfil-lbl{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B7080}
+.perfiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.perfil-btn{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 14px;border:1px solid #D3D0C4;border-radius:10px;background:#fff;color:var(--tinta);font-family:var(--sans);font-weight:600;font-size:14px;line-height:1.25;text-align:left;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .15s}
+.perfil-btn i{font-size:18px;color:var(--vino);flex:none}
+.perfil-btn:hover{border-color:var(--vino);transform:translateY(-1px)}
+.perfil-btn[aria-pressed=true]{background:var(--vino);border-color:var(--vino);color:#fff}
+.perfil-btn[aria-pressed=true] i{color:#fff}
+.aviso-perfil{margin:0;padding:18px 20px;border:1px dashed #D3D0C4;border-radius:10px;background:var(--papel);font-size:15px;color:#565A66}
+.aviso-perfil a{color:var(--vino);font-weight:600}
+@media(min-width:820px){
+  .buscador-grid{grid-template-columns:230px minmax(0,1fr);gap:32px}
+  .perfiles{grid-template-columns:1fr}
+  .perfiles-col{padding-right:28px;border-right:1px solid var(--papel-borde)}
+}
 
 /* ===== BLOQUES INFERIORES: verificar, promoción, conferencias, calendario y reporte ===== */
 [hidden]{display:none!important}
@@ -358,8 +371,26 @@ main{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
         </div>
       </div>
 
-  </section>
+       <!-- PANEL EXPOSITORES -->
+      <div class="tab-panel" id="panel-expositores">
+        <div class="buscar-fila">
+          <input type="text" id="celular" placeholder="Ingrese su número de celular">
+          <button onclick="buscarExpositor()">Buscar</button>
+        </div>
+        <div id="estadoExpositor" class="estado"></div>
+        <a id="linkExpositor" class="descargar" target="_blank" rel="noopener">Descargar Certificado</a>
+      </div>
 
+      <!-- PANEL FACILITADORES (aún sin hoja de datos) -->
+      <div class="tab-panel" id="panel-facilitador">
+        <p class="aviso-perfil">Los certificados de facilitador se publicarán en esta sección. Si participó como facilitador y necesita el suyo, <a href="#reportar">repórtelo aquí</a>.</p>
+      </div>
+
+      </div><!-- /buscador-main -->
+      </div><!-- /buscador-grid -->
+    </div><!-- /panel-buscador -->
+  </section>
+  
   <!-- BLOQUE 2: VERIFICAR UN CERTIFICADO -->
   <section class="seccion" id="verificar">
     <div class="caja">
@@ -478,15 +509,46 @@ main{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
 </footer>
 
 <script>
-  // ---------- Tabs ----------
-  function cambiarTab(nombre, btn){
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('activo'));
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('activo'));
-    btn.classList.add('activo');
-    document.getElementById('panel-' + nombre).classList.add('activo');
+ // ---------- Perfiles y pestañas ----------
+  // Cada perfil define sus pestañas. Para sumar un año (ej. Talleres 2027): cree un
+  // <div class="tab-panel" id="panel-XXXX"> y agregue aquí una línea {label, panel:"XXXX"}.
+  const PERFILES = {
+    facilitador: {tabs:[{label:"Certificados de facilitador", panel:"facilitador"}]},
+    expositor:   {tabs:[{label:"Certificado de expositor",    panel:"expositores"}]},
+    maestro:     {inicio:"rda", tabs:[{label:"Talleres 2025", panel:"maestros"}, {label:"Talleres 2026", panel:"rda"}]},
+    esfm:        {tabs:[{label:"Estudiantes ESFM-U.A.",       panel:"esfm"}]}
+  };
+  // Con qué perfil y pestaña abre la página
+  const INICIO = {perfil:"maestro", panel:"rda"};   // Maestro Normalista > Talleres 2026
+
+  function mostrarPanel(nombre){
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      const on = b.dataset.panel === nombre;
+      b.classList.toggle('activo', on);
+      b.setAttribute('aria-selected', on);
+    });
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('activo', p.id === 'panel-' + nombre));
     // limpia resultados previos para no mezclar datos entre pestañas
     document.querySelectorAll('.estado').forEach(e => e.innerHTML = '');
     document.querySelectorAll('.descargar').forEach(a => a.style.display = 'none');
+  }
+
+  function mostrarPerfil(id, panel){
+    const tabs = PERFILES[id].tabs;
+    document.querySelectorAll('.perfil-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.perfil === id));
+    const caja = document.getElementById('tabs');
+    caja.innerHTML = '';
+    tabs.forEach(t => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab-btn';
+      b.setAttribute('role', 'tab');
+      b.dataset.panel = t.panel;
+      b.textContent = t.label;
+      b.onclick = () => mostrarPanel(t.panel);
+      caja.appendChild(b);
+    });
+    mostrarPanel(panel || PERFILES[id].inicio || tabs[0].panel);   // "inicio" = pestaña que abre al elegir el perfil
   }
 
   // ---------- Función común: busca un valor en el CSV y devuelve el link (o null) ----------
@@ -515,11 +577,11 @@ async function consultarCSV(url, valor, colCI = 0, colLink = 1){
 
 // Interpreta la columna "Link" de la hoja:
 //   un enlace (https://...)  -> VÁLIDO
-//   la palabra ANULADO       -> NULO
+//   la palabra ANULADO       -> ANULADO
 //   vacío u otra cosa        -> no se encontró certificado
 function tipoCert(v){
   if(v === null || v === "") return "nada";
-  if(/^anulad[oa]$/i.test(v)) return "nulo";
+  if(/^anulad[oa]$/i.test(v)) return "anulado";
   if(/^https?:\/\//i.test(v)) return "valido";
   return "nada";
 }
@@ -558,6 +620,14 @@ async function buscarEnLista(lista, valor){
     }
   });
 }
+
+
+  // Lee el campo, valida que no esté vacío y busca en todas las hojas de la lista
+  function buscarDesde(idInput, lista, aviso){
+    const valor = document.getElementById(idInput).value.trim();
+    if(valor === ""){ alert(aviso); return; }
+    buscarEnLista(lista, valor);
+  }
 
 
   // ---------- Talleres 2025 ----------
