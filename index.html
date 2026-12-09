@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"<
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -128,15 +128,6 @@ main{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
 .etiqueta{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}
 .etiqueta.gratis{background:#E3F1E8;color:var(--verde-ok)}
 .etiqueta.paga{background:#F6E7EA;color:var(--vino)}
-.conf-nota{margin:0;font-size:13px;color:#565A66}
-.conf-busca{width:100%;margin-top:6px;padding-top:18px;border-top:1px dashed var(--papel-borde)}
-.conf-busca .etq{margin:0 0 10px;font-size:14px;font-weight:600}
-.conf-busca .fila{display:flex;flex-wrap:wrap;gap:10px}
-.conf-busca .fila input{flex:1;min-width:180px;min-height:46px;padding:11px 14px;border-radius:8px;border:1px solid #D3D0C4;font-size:15px;font-family:var(--sans)}
-.conf-busca .fila input:focus{border-color:var(--vino);box-shadow:0 0 0 3px rgba(122,31,53,.12)}
-.res-intl{margin-top:14px}
-.res-intl .res-ok{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;border:1px solid rgba(47,122,79,.4);background:#EAF5EE;border-radius:10px}
-.res-intl .res-bad{padding:14px 16px;border:1px solid rgba(178,58,58,.35);background:#FBEDED;border-radius:10px;font-size:14px;color:#7B2A2A}
 
 /* Calendario y reporte */
 .dos{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
@@ -173,9 +164,7 @@ main{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
 .footer-right a:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
 .bi-facebook{color:#4C8DFF}.bi-tiktok{color:#fff}.bi-youtube{color:#FF5C5C}
 .bi-telegram{color:#4FB6E0}.bi-whatsapp{color:#3FCB6E}.bi-instagram{color:#E28FA0}
-@media(max-width:640px){.footer-fila{justify-content:center;text-align:center}.footer-right a{margin:0 5px}}
-
-@media (max-width:640px){.bloque-buscador{margin-top:-28px}.footer{flex-direction:column;text-align:center}}
+@media(max-width:640px){.bloque-buscador{margin-top:-28px}.footer-fila{justify-content:center;text-align:center}.footer-right a{margin:0 5px}}
   </style>
   <link rel="stylesheet" href="navidad.css">
 </head>
@@ -195,15 +184,27 @@ main{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
   <!-- BLOQUE 1: BUSCADOR UNIFICADO -->
   <section class="bloque-buscador">
     <div class="panel-buscador">
+      <div class="buscador-grid">
 
-      <div class="tabs">
-        <button class="tab-btn activo" onclick="cambiarTab('maestros', this)">Talleres 2025</button>
-        <button class="tab-btn" onclick="cambiarTab('rda', this)">Talleres 2026</button>
-        <button class="tab-btn" onclick="cambiarTab('esfm', this)">Estudiantes ESFM-U.A.</button>
-      </div>
+      <!-- COLUMNA IZQUIERDA: MI PERFIL -->
+      <aside class="perfiles-col">
+        <p class="perfil-lbl" id="perfilLbl">Mi perfil</p>
+        <div class="perfiles" role="group" aria-labelledby="perfilLbl">
+          <button type="button" class="perfil-btn" data-perfil="facilitador" aria-pressed="false" onclick="mostrarPerfil('facilitador')"><i class="bi bi-easel" aria-hidden="true"></i>Facilitador</button>
+          <button type="button" class="perfil-btn" data-perfil="expositor" aria-pressed="false" onclick="mostrarPerfil('expositor')"><i class="bi bi-mic" aria-hidden="true"></i>Expositor</button>
+          <button type="button" class="perfil-btn" data-perfil="maestro" aria-pressed="false" onclick="mostrarPerfil('maestro')"><i class="bi bi-person-workspace" aria-hidden="true"></i>Maestro Normalista</button>
+          <button type="button" class="perfil-btn" data-perfil="esfm" aria-pressed="false" onclick="mostrarPerfil('esfm')"><i class="bi bi-mortarboard" aria-hidden="true"></i>Estudiante ESFM</button>
+        </div>
+      </aside>
+
+      <!-- COLUMNA DERECHA: PESTAÑAS Y CERTIFICADOS -->
+      <div class="buscador-main">
+
+      <!-- Las pestañas se generan según el perfil (ver PERFILES en el script) -->
+      <div class="tabs" id="tabs" role="tablist" aria-label="Talleres"></div>
 
       <!-- PANEL TALLERES 2025 -->
-      <div class="tab-panel activo" id="panel-maestros">
+      <div class="tab-panel" id="panel-maestros">
         <div class="buscar-fila">
           <input type="text" id="ci" placeholder="Ingrese su CI">
           <button onclick="buscar()">Buscar</button>
@@ -237,7 +238,7 @@ main{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
       </div>
 
      <!-- PANEL TALLERES 2026 (RDA/CI) -->
-      <div class="tab-panel" id="panel-rda">
+      <div class="tab-panel activo" id="panel-rda">
         <div class="buscar-fila">
           <input type="text" id="RDA" placeholder="Ingrese su RDA o CI">
           <button onclick="buscarRDA()">Buscar</button>
@@ -343,8 +344,8 @@ main{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
           <div class="card">
             <div class="cert-img-wrap"><img src="CuadroCalificacion.jpeg" class="cert-img" alt=""></div>
             <div class="card-cuerpo">
-              <h3>Reglamento del Escalafon: Las directrices para el cuadro de calificación</h3>
-              <h4>Proximamente...</h4>
+              <h3>Reglamento del Escalafón: Las directrices para el cuadro de calificación</h3>
+              <h4>Próximamente...</h4>
               <div id="estado16" class="estado"></div>
               <a id="link16" class="descargar" target="_blank" rel="noopener">Descargar Certificado</a>
             </div>
@@ -395,14 +396,14 @@ main{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
   <section class="seccion" id="verificar">
     <div class="caja">
       <h2>Verificar un certificado</h2>
-      <p class="sub">Elija el taller e ingrese su CI, para comprobar si su certificado es válido.</p>
+      <p class="sub">Elija el taller e ingrese su CI para comprobar si su certificado es válido.</p>
       <form class="ver-form" id="verForm" novalidate>
         <div class="campo">
           <label for="verTaller">Taller</label>
           <select id="verTaller"></select>
         </div>
         <div class="campo">
-          <label for="verDoc">Cédula de Identidad</label>
+          <label for="verDoc" id="verDocLbl">Cédula de Identidad</label>
           <input id="verDoc" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej: 1234567">
         </div>
         <button class="btn-vino" type="submit">Verificar</button>
@@ -637,11 +638,7 @@ async function buscarEnLista(lista, valor){
     {url:"https://docs.google.com/spreadsheets/d/e/2PACX-1vTtAfRAtRnCpIPvQFbYDM9xzFiBIlCQXNeE84n_xiU_-U2EjWM-ojNzCqenaD4lCEan-OrLfU_5P2CS/pub?gid=1623795490&single=true&output=csv",colCI:0,colLink:1,estado:"estado3",link:"link3"},
   ];
 
-  function buscar(){
-    const ci = document.getElementById("ci").value.trim();
-    if(ci === ""){ alert("Ingrese su CI"); return; }
-    buscarEnLista(certificados, ci);
-  }
+  function buscar(){ buscarDesde("ci", certificados, "Ingrese su CI"); }
 
   // ---------- Estudiantes ESFM-U.A. ----------
   // 👇 SOLO CAMBIA ESTE LINK (CSV publicado). Hoja ordenada así: columna A = CI, columna B = Link
@@ -652,11 +649,7 @@ async function buscarEnLista(lista, valor){
     {url:URL_ESFM, colCI:0, colLink:1, estado:"estadoESFM", link:"linkESFM"},
   ];
 
-  function buscarESFM(){
-    const ci = document.getElementById("ciESFM").value.trim();
-    if(ci === ""){ alert("Ingrese su CI"); return; }
-    buscarEnLista(certificadosESFM, ci);
-  }
+  function buscarESFM(){ buscarDesde("ciESFM", certificadosESFM, "Ingrese su CI"); }
 
   // ---------- Expositores ----------
   const expositor = {
@@ -664,26 +657,7 @@ async function buscarEnLista(lista, valor){
     estado:"estadoExpositor", link:"linkExpositor"
   };
 
-  async function buscarExpositor(){
-    const celular = document.getElementById("celular").value.trim();
-    if(celular === ""){ alert("Ingrese su número de celular"); return; }
-    const estado = document.getElementById(expositor.estado);
-    const btn = document.getElementById(expositor.link);
-    estado.innerHTML = "<span class='buscando'>Buscando certificado...</span>";
-    btn.style.display = "none";
-    try{
-      const link = await consultarCSV(expositor.url, celular);
-      if(link !== null){
-        estado.innerHTML = "<span class='ok'>✔ Certificado encontrado</span>";
-        btn.href = link;
-        btn.style.display = "inline-block";
-      }else{
-        estado.innerHTML = "<span class='error'>No se encontró certificado</span>";
-      }
-    }catch{
-      estado.innerHTML = "<span class='error'>Error consultando base de datos</span>";
-    }
-  }
+  function buscarExpositor(){ buscarDesde("celular", [expositor], "Ingrese su número de celular"); }
 
   // ---------- Talleres 2026 / RDA ----------
   const certificadosRDA = [
@@ -698,46 +672,16 @@ async function buscarEnLista(lista, valor){
     {url:"https://docs.google.com/spreadsheets/d/e/2PACX-1vTYZIPsBVdg_gNRci6be0Zu2Bsf1ltXdMv7T6fDziFoND3amey44DqwlIYvQAmSVEZrME9NJ6bjlqhu/pub?gid=0&single=true&output=csv",colCI:0,colLink:1,estado:"estado12",link:"link12"},
     {url:"https://docs.google.com/spreadsheets/d/e/2PACX-1vQkEB-Z-_bbxTUFaaFfVHz3btDTq6nyUXeE0768cJlg3-jz2WI7SDiQrjTMgNNPpS8riKAOciHOWDjy/pub?gid=0&single=true&output=csv",colCI:0,colLink:1,estado:"estado13",link:"link13"},
     {url:"https://docs.google.com/spreadsheets/d/e/2PACX-1vTvHnfRTVdpTwtZtiVLd7yxKBM5PjYB7HU_YwkZrQjT_QSbYniwTDAKgNbU0dJTCc1vh7YhUmn6M_Xz/pub?gid=0&single=true&output=csv",colCI:0,colLink:1,estado:"estado14",link:"link14"},
-    {url:"https://docs.google.com/spreadsheets/d/e/2PACX-1vRDbgIHMNWVnFOAS9BytCurPs88B8JJPBzxlmXeQl8V-II_8DGlLgtIpmBB8k3rZ2bp2CMUum1LaYF8/pub?gid=0&single=true&output=csv",colCI:0,colLink:1,estado:"estado14",link:"link15"},
+    {url:"https://docs.google.com/spreadsheets/d/e/2PACX-1vRDbgIHMNWVnFOAS9BytCurPs88B8JJPBzxlmXeQl8V-II_8DGlLgtIpmBB8k3rZ2bp2CMUum1LaYF8/pub?gid=0&single=true&output=csv",colCI:0,colLink:1,estado:"estado15",link:"link15"},
   ];
 
-  function buscarRDA(){
-    const rda = document.getElementById("RDA").value.trim();
-    if(rda === ""){ alert("Ingrese su RDA o CI"); return; }
-    buscarEnLista(certificadosRDA, rda);
-  }
+  function buscarRDA(){ buscarDesde("RDA", certificadosRDA, "Ingrese su RDA o CI"); }
 
-  // ---------- Conferencias Internacionales ----------
-  // 👇 Pega aquí la URL del CSV publicado de tu pestaña CERTDOWNLOADS
-  const CSV_URL_INTL = "https://docs.google.com/spreadsheets/d/e/2PACX-XXXXXXX/pub?output=csv";
-
-  async function buscarInternacional(){
-    const ci = document.getElementById("ciIntl").value.trim();
-    const resultado = document.getElementById("resultadoIntl");
-    if(!ci){
-      resultado.innerHTML = "<div class='error-box'>Por favor escribe tu número de CI.</div>";
-      return;
-    }
-    resultado.innerHTML = "<span class='estado buscando' style='color:#C7C6C0'>Buscando certificado...</span>";
-    try{
-      const link = await consultarCSV(CSV_URL_INTL, ci);
-      if(link !== null){
-        resultado.innerHTML = `
-          <div class="ok-box">
-            <span>✔ Certificado encontrado</span>
-            <a href="${link}" target="_blank" rel="noopener">Ver / Descargar</a>
-          </div>`;
-      }else{
-        resultado.innerHTML = "<div class='error-box'>No encontramos un certificado con ese CI. Verifica el número o contacta al organizador.</div>";
-      }
-    }catch{
-      resultado.innerHTML = "<div class='error-box'>Error consultando la base de datos. Intenta de nuevo en unos minutos.</div>";
-    }
-  }
-    // ---------- Precarga de las hojas al abrir la página ----------
+  // ---------- Precarga de las hojas al abrir la página ----------
   [...certificados, ...certificadosRDA, ...certificadosESFM, expositor]
     .forEach(hoja => leerCSV(hoja.url)
       .catch(e => console.warn("No se pudo precargar:", hoja.url, e)));
+
   // =====================================================================
   //  BLOQUES NUEVOS: verificar, promoción, calendario y reporte de errores
   // =====================================================================
@@ -765,25 +709,25 @@ async function buscarEnLista(lista, valor){
     const sel = document.getElementById("verTaller");
     const inp = document.getElementById("verDoc");
     const out = document.getElementById("verRes");
+    const lbl = document.getElementById("verDocLbl");
     const catalogo = [];
 
-    // El listado de talleres se arma solo, con los títulos de las tarjetas de cada pestaña
+    // El listado de talleres se arma solo, con el título de la tarjeta de cada certificado
     sel.innerHTML = '<option value="">Elija un taller</option>';
     [
-      {titulo:"Talleres 2025", panel:"panel-maestros", lista:certificados},
-      {titulo:"Talleres 2026", panel:"panel-rda", lista:certificadosRDA},
-      {titulo:"Estudiantes ESFM-U.A.", panel:"panel-esfm", lista:certificadosESFM}
+      {titulo:"Talleres 2025", lista:certificados},
+      {titulo:"Talleres 2026", lista:certificadosRDA},
+      {titulo:"Estudiantes ESFM-U.A.", lista:certificadosESFM}
     ].forEach(g => {
-      const nombres = [...document.querySelectorAll("#" + g.panel + " .card h3")].map(h => h.textContent.trim());
       const og = document.createElement("optgroup");
       og.label = g.titulo;
-      g.lista.forEach((c, i) => {
-        if(!nombres[i]) return;
+      g.lista.forEach(c => {
+        const titulo = document.getElementById(c.estado).closest(".card").querySelector("h3").textContent.trim();
         const o = document.createElement("option");
         o.value = catalogo.length;
-        o.textContent = nombres[i];
+        o.textContent = titulo;
         og.appendChild(o);
-        catalogo.push({url:c.url, colCI:c.colCI, colLink:c.colLink, titulo:nombres[i], grupo:g.titulo});
+        catalogo.push({url:c.url, colCI:c.colCI, colLink:c.colLink, titulo:titulo, grupo:g.titulo});
       });
       sel.appendChild(og);
     });
@@ -796,6 +740,13 @@ async function buscarEnLista(lista, valor){
     sel.appendChild(ogE);
     catalogo.push({url:expositor.url, colCI:0, colLink:1, titulo:"Certificado de expositor", grupo:"Expositores"});
 
+    // Los expositores se buscan por celular; el resto, por CI
+    sel.addEventListener("change", () => {
+      const exp = catalogo[sel.value] && catalogo[sel.value].grupo === "Expositores";
+      lbl.textContent = exp ? "Número de celular" : "Cédula de Identidad";
+      inp.placeholder = exp ? "Ej: 71234567" : "Ej: 1234567";
+    });
+
     function tarjeta(c, insignia, extra){
       return '<div class="res-item"><div><h3>' + esc(c.titulo) + '</h3><p>' + esc(c.grupo) + '</p></div><div class="res-lado">' + insignia + extra + '</div></div>';
     }
@@ -805,7 +756,7 @@ async function buscarEnLista(lista, valor){
       const c = catalogo[sel.value];
       const doc = inp.value.trim();
       if(!c){ out.innerHTML = '<p class="res-error">Elija el taller que quiere verificar.</p>'; sel.focus(); return; }
-      if(!doc){ out.innerHTML = '<p class="res-error">Escriba su CI, RDA o celular.</p>'; inp.focus(); return; }
+      if(!doc){ out.innerHTML = '<p class="res-error">Escriba su ' + (c.grupo === "Expositores" ? "número de celular" : "cédula de identidad") + '.</p>'; inp.focus(); return; }
       out.innerHTML = '<p class="res-buscando">Buscando certificado...</p>';
       try{
         const v = await consultarCSV(c.url, doc, c.colCI, c.colLink);
@@ -917,6 +868,10 @@ async function buscarEnLista(lista, valor){
     });
   })();
 
+
+  // ---------- Arranque ----------
+  document.querySelectorAll('.tab-panel').forEach(p => p.setAttribute('role', 'tabpanel'));
+  mostrarPerfil(INICIO.perfil, INICIO.panel);
 </script>
 </body>
 </html>
