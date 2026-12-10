@@ -406,6 +406,15 @@ main{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
               <a id="linkFAC1" class="descargar" target="_blank" rel="noopener">Descargar Certificado</a>
             </div>
           </div>
+          <div class="rejilla">
+          <div class="card">
+            <div class="cert-img-wrap"><img src="FormSindical2026.png" class="cert-img" alt=""></div>
+            <div class="card-cuerpo">
+              <h3>Sindicalismo en el Área Pedagógica</h3>
+              <div id="estadoFAC2" class="estado"></div>
+              <a id="linkFAC2" class="descargar" target="_blank" rel="noopener">Descargar Certificado</a>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -685,7 +694,8 @@ async function buscarEnLista(lista, valor){
   // ---------- 👇 Facilitadores ----------
   const certificadosFAC = [
     {url:"https://docs.google.com/spreadsheets/d/e/2PACX-1vTfmBJ6SNPLcMjaeFLTSm315QCHnfsfTLCVI8cvlOGcRV5gEI9EIoIK-kVxw47oe7usRrCr8CVgYFXB/pub?gid=0&single=true&output=csv", colCI:0, colLink:1, estado:"estadoFAC1", link:"linkFAC1"},
-  ];
+    {url:"https://docs.google.com/spreadsheets/d/e/2PACX-1vQFJtQSUABVkUVPISLQO-u8B3EXokNDjjojMLGeM0k7GL1tVt7shzjXBFj1QnUDz7tovZZzT6zf2nJB/pub?gid=0&single=true&output=csv", colCI:0, colLink:2, estado:"estadoFAC2", link:"linkFAC2"},
+    ];
 
   function buscarFAC(){
     const lista = certificadosFAC.filter(c => c.url);   // ignora los que aún no tienen link
